@@ -547,3 +547,50 @@ img[src$="/g3.jpg"]{object-position:62% 50%}
 [style*="g3.jpg"]{background-position:62% 50%}
 img[src$="/g4.jpg"]{object-position:38% 50%}
 [style*="g4.jpg"]{background-position:38% 50%}
+
+/* ============================================================
+   POPRAWKI 2026-07-03 (prośba Marcelego):
+   1) BIAŁY NAVBAR NA STAŁE - ciemne logo (napis) ginęło na
+      przezroczystym pasku nad zdjęciem hero.
+   2) HERO Z TREŚCIĄ - podtytuł + kafelki + przyciski.
+   ============================================================ */
+
+/* 1) nav zawsze lity biały, niezależnie od stanów scrolla (nav-solid / is-stuck / nav-hidden) */
+.nav,.nav.is-stuck,.nav.nav-solid,.nav.nav-solid.nav-hidden{
+  background:#fff;backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
+.nav::after{display:none}
+.nav .brand .name{color:var(--ink)}
+.nav .brand .sub{color:var(--accent)}
+.nav .nav-links a{color:var(--ink-soft)}
+.nav .nav-links a:hover,.nav .nav-links a.active{color:var(--ink)}
+.nav .nav-links a::after{background:var(--accent)}
+.nav .nav-toggle span{background:var(--ink)}
+.nav .nav-links a.btn-accent{color:#fff}
+@media(min-width:681px){
+  .nav:not(.nav-solid) .nav-links a.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+  .nav:not(.nav-solid) .nav-links a.btn-accent:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff;transform:translateY(-50%)}
+}
+@media(max-width:680px){.nav .nav-links{background:#fff}}
+
+/* 2) hero: kolumna treści dole-lewo (tytuł + podtytuł + kafelki + CTA) */
+.hero-gastro .hg-copy{position:relative;z-index:2;max-width:700px;
+  margin:0 clamp(1.4rem,5vw,4rem) clamp(2.2rem,6vh,4.2rem)}
+.hero-gastro .hg-copy .hg-tagline{margin:0 0 var(--space-4)}
+.hg-lead{color:rgba(245,241,234,.94);font-size:var(--text-lg);line-height:1.5;max-width:48ch;
+  margin:0 0 var(--space-5);text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.hg-chips{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);margin:0 0 var(--space-6);padding:0;list-style:none}
+.hg-chips li{font-size:var(--text-sm);font-weight:600;letter-spacing:.03em;color:#f5f1ea;
+  background:rgba(8,6,4,.38);border:1px solid rgba(245,241,234,.35);border-radius:999px;
+  padding:.44rem 1rem;backdrop-filter:blur(3px)}
+.hg-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.hg-actions .btn{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.hg-actions .btn-hero{background:transparent;border-color:rgba(245,241,234,.6);color:#f5f1ea}
+.hg-actions .btn-hero:hover{background:rgba(245,241,234,.14);border-color:#f5f1ea;color:#fff;transform:translateY(-2px)}
+/* mocniejszy dół winiety - pod większą ilość tekstu */
+.hero-gastro .hg-veil{background:linear-gradient(180deg,rgba(8,6,4,0) 0%,rgba(8,6,4,.06) 38%,rgba(8,6,4,.76) 100%)}
+@media(max-width:640px){
+  .hero-gastro .hg-copy{margin:0 1rem 4rem}
+  .hero-gastro .hg-copy .hg-tagline{margin-bottom:var(--space-4)}
+  .hg-lead{font-size:1rem}
+  .hg-chips li{font-size:.72rem;padding:.36rem .8rem}
+}
